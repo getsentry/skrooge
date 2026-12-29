@@ -25,13 +25,15 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up uv
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "0.14.0"
     - name: Install dependencies
       run: uv sync --locked
     - name: Lint with ruff
-      run: uv run --frozen ruff check --output-format=github .
+      run: uv run --locked ruff check --output-format=github .
     - name: Check formatting with ruff
-      run: uv run --frozen ruff format --check .
+      run: uv run --locked ruff format --check .
 
   # Regenerates the CLI help in README.md with cog, and fails if the help is stale, so a stale
   # commit can't be merged. On a pull request from a branch in this repository, readme-push
@@ -49,13 +51,15 @@ jobs:
         ref: ${{ github.event.pull_request.head.sha || github.sha }}
         persist-credentials: false
     - name: Set up uv
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "0.14.0"
     - name: Install dependencies
       run: uv sync --locked
     - name: Regenerate the CLI help
       id: cog
       run: |
-        uv run --frozen cog -r README.md
+        uv run --locked cog -r README.md
         if ! git diff --exit-code -- README.md; then
           echo "readme=$(base64 --wrap=0 README.md)" >> "$GITHUB_OUTPUT"
         fi
@@ -119,13 +123,14 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up uv and Python ${{ matrix.python-version }}
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
+        version: "0.14.0"
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
       run: uv sync --locked
     - name: Test with pytest
-      run: uv run --frozen pytest --cov --cov-report=xml
+      run: uv run --locked pytest --cov --cov-report=xml
     - name: Upload to Codecov
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
@@ -138,7 +143,9 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up uv
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: "0.14.0"
     - name: Build
       run: uv build
     - name: Smoke test the built wheel
