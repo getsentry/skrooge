@@ -42,8 +42,9 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Set up uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.14.0"
           enable-cache: false
       - name: Install dependencies
         run: uv sync --locked
@@ -62,16 +63,16 @@ jobs:
           # The scraper uses the access token if there is one, otherwise the API key
           GCP_BILLING_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
           GCP_BILLING_API_KEY: ${{ secrets.GCP_BILLING_API_KEY }}
-        run: uv run --frozen python -m skrooge.scraper scrape --output "$RUNNER_TEMP/instances.json"
+        run: uv run --locked python -m skrooge.scraper scrape --output "$RUNNER_TEMP/instances.json"
       - name: Validate
-        run: uv run --frozen python -m skrooge.scraper validate "$RUNNER_TEMP/instances.json"
+        run: uv run --locked python -m skrooge.scraper validate "$RUNNER_TEMP/instances.json"
       - name: Compare with the current data
         id: compare
         run: |
           {
             echo "Automated update of \`skrooge/instances.json\` from the [Cloud Billing Catalog API](https://cloud.google.com/billing/docs/how-to/get-pricing-information-api), by the [${GITHUB_WORKFLOW}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) workflow."
             echo
-            uv run --frozen python -m skrooge.scraper diff skrooge/instances.json "$RUNNER_TEMP/instances.json"
+            uv run --locked python -m skrooge.scraper diff skrooge/instances.json "$RUNNER_TEMP/instances.json"
           } > "$RUNNER_TEMP/report.md"
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           cp "$RUNNER_TEMP/instances.json" skrooge/instances.json
@@ -83,9 +84,9 @@ jobs:
       - name: Check the CLI works with the new data
         if: steps.compare.outputs.changed == 'true'
         run: |
-          uv run --frozen pytest
+          uv run --locked pytest
           for cost_class in ondemand sud preemptible cud-1y cud-3y; do
-            uv run --frozen skrooge estimate --instance n2-standard-32 --replicas 30 --cpu 2500 --mem 2024 --cost-class "$cost_class"
+            uv run --locked skrooge estimate --instance n2-standard-32 --replicas 30 --cpu 2500 --mem 2024 --cost-class "$cost_class"
           done
       - name: Get auth token
         if: steps.compare.outputs.changed == 'true'

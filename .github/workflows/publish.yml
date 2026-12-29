@@ -17,14 +17,15 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up uv and Python ${{ matrix.python-version }}
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
+        version: "0.14.0"
         python-version: ${{ matrix.python-version }}
         enable-cache: false
     - name: Install dependencies
       run: uv sync --locked
     - name: Run tests
-      run: uv run --frozen pytest
+      run: uv run --locked pytest
 
   deploy:
     runs-on: ubuntu-latest
@@ -37,8 +38,9 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up uv
-      uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
+        version: "0.14.0"
         enable-cache: false
     - name: Build
       run: uv build
