@@ -89,7 +89,7 @@ jobs:
         persist-credentials: false
     - name: Get auth token
       id: token
-      uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       with:
         client-id: ${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}
         private-key: ${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}
@@ -132,7 +132,7 @@ jobs:
     - name: Test with pytest
       run: uv run --locked pytest --cov --cov-report=xml
     - name: Upload to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
 
